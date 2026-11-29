@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 11:20:03 by user              #+#    #+#             */
-/*   Updated: 2026/11/29 11:20:30 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 11:42:55 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	sig_heredoc_handler(int sig)
 void	set_prompt_signal(void (*prompthandler)(int))
 {
 	signal(SIGINT, prompthandler);
-	signal(SIGQUIT, SIG_DFL);
+	signal(SIGQUIT, SIG_IGN);
 }
 
 void	set_exec_signal(void)

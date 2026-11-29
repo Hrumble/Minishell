@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:14:13 by user              #+#    #+#             */
-/*   Updated: 2026/11/29 11:20:25 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 11:50:00 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,14 +40,12 @@ t_ast	*parse_user_input(char *input)
 
 	ast = parse_ast(input);
 	if (!ast)
-		return (NULL);
-	if (!ast_map(&ast, expand_argv)
-		|| !ast_map(&ast, expand_redir))
-		free_ast(&ast);
-	if (!ast)
 	{
 		set_exit_status(2);
 		return (ft_putstr_fd("metasex: parse error\n", 2), NULL);
 	}
+	if (!ast_map(&ast, expand_argv)
+		|| !ast_map(&ast, expand_redir))
+		free_ast(&ast);
 	return (ast);
 }

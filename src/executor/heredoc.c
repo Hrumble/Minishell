@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 08:58:19 by user              #+#    #+#             */
-/*   Updated: 2026/11/29 11:39:27 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 11:45:47 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,7 @@ static char	*_read_and_expand(char *delim, int should_expand)
 		return (free(buf), NULL);
 	if (!buf)
 	{
-		ft_printf("warning: heredoc delimited by EOF, (wanted '%s')\n",
-			delim);
+		ft_putstr_fd("warning: heredoc delimited by EOF\n", 2);
 		return (NULL);
 	}
 	if (_is_delim(buf, delim))
