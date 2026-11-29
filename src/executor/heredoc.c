@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 08:58:19 by user              #+#    #+#             */
-/*   Updated: 2026/11/15 17:46:19 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 11:39:27 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 #include "parser.h"
 #include <fcntl.h>
 #include <readline/readline.h>
+#include <signal.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -47,10 +48,13 @@ static int	_expand_delimiter(char **delim)
 // Reads a line, returns the expanded buffer, or NULL on EOF
 static char	*_read_and_expand(char *delim, int should_expand)
 {
-	char	*expanded;
-	char	*buf;
+	char							*expanded;
+	char							*buf;
+	extern volatile sig_atomic_t	g_sig;
 
 	buf = readline("> ");
+	if (g_sig == SIGINT)
+		return (free(buf), NULL);
 	if (!buf)
 	{
 		ft_printf("warning: heredoc delimited by EOF, (wanted '%s')\n",
@@ -70,8 +74,9 @@ static char	*_read_and_expand(char *delim, int should_expand)
 
 static int	_read_until_delim(int fd, char *delim)
 {
-	char	*buf;
-	int		should_expand;
+	char							*buf;
+	int								should_expand;
+	extern volatile sig_atomic_t	g_sig;
 
 	should_expand = _expand_delimiter(&delim);
 	if (should_expand < 0)
@@ -83,6 +88,11 @@ static int	_read_until_delim(int fd, char *delim)
 		write(fd, "\n", 1);
 		free(buf);
 		buf = _read_and_expand(delim, should_expand);
+		if (g_sig == SIGINT)
+		{
+			set_exit_status(130);
+			break ;
+		}
 	}
 	free(delim);
 	return (1);
@@ -90,13 +100,23 @@ static int	_read_until_delim(int fd, char *delim)
 
 int	write_heredoc_file(t_prgrmredir *heredoc_redir)
 {
-	int	pipe_io[2];
+	int								pipe_io[2];
+	extern volatile sig_atomic_t	g_sig;
 
 	if (!heredoc_redir || heredoc_redir->type != REDIR_HEREDOC)
 		return (-1);
 	if (pipe(pipe_io) < 0)
 		return (-1);
+	rl_event_hook = heredoc_rl_hook;
+	set_prompt_signal(sig_heredoc_handler);
 	_read_until_delim(pipe_io[1], heredoc_redir->target);
+	rl_event_hook = NULL;
 	close(pipe_io[1]);
+	if (g_sig == SIGINT)
+	{
+		close(pipe_io[0]);
+		g_sig = 0;
+		return (-1);
+	}
 	return (pipe_io[0]);
 }

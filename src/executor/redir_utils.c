@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:54:13 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/21 21:36:22 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 11:31:14 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 #include "lexer.h"
 #include "parser.h"
 #include <fcntl.h>
+#include <readline/readline.h>
+#include <signal.h>
 #include <stdio.h>
 #include <unistd.h>
 
@@ -72,4 +74,13 @@ int	set_io_streams(int io[2])
 		close(io[1]);
 	}
 	return (1);
+}
+
+int	heredoc_rl_hook(void)
+{
+	extern volatile sig_atomic_t	g_sig;
+
+	if (g_sig == SIGINT)
+		rl_done = 1;
+	return (0);
 }

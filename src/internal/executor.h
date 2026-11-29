@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 16:02:26 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/15 17:47:49 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 11:31:39 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,8 @@ int		run_standalone_program(t_ast *prgrm, char **env);
 
 // Counts the total number of programs inside a pipeline
 int		_count_pipeline_programs(t_ast *pipeline);
+// The rl hook that sets rl_done on sigint
+int		heredoc_rl_hook(void);
 // Flattens a pipeline.
 // Returns a null terminated array of each program to be ran in order.
 // When freeing, do not free the ast nodes, they are references from the actual

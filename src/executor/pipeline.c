@@ -6,11 +6,12 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 15:27:45 by user              #+#    #+#             */
-/*   Updated: 2026/11/15 17:42:50 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 11:18:26 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "executor.h"
+#include "internal.h"
 #include "lexer.h"
 #include "parser.h"
 #include <stdlib.h>
@@ -94,6 +95,7 @@ int	execute_pipeline(t_ast	*pipeline, char **env)
 	int		n_proc;
 	pid_t	processes[MAX_PROCESSES];
 
+	set_exec_signal();
 	if (pipeline->type == AST_PRGRM)
 		return (run_standalone_program(pipeline, env));
 	programs = flatten_pipeline(pipeline);

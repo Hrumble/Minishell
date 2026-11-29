@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 17:44:00 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/28 18:19:05 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 11:20:53 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,6 +112,11 @@ int			file_access(char *path, int mode);
 int			is_file(char *path);
 // frees a null terminated array
 void		free_arr(void **arr, void (*del)(void *));
+void		cleanup(t_ast **ast, char **buf);
+void		set_prompt_signal(void (*prompthandler)(int));
+void		set_exec_signal(void);
+void		sig_heredoc_handler(int sig);
+t_ast		*parse_user_input(char *input);
 
 // Exit status
 

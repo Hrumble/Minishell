@@ -14,6 +14,7 @@
 #include "libft.h"
 #include "parser.h"
 #include "executor.h"
+#include <signal.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <sys/stat.h>
@@ -98,6 +99,8 @@ int	fork_and_exec(t_ast *ast, char **env, int fd[2], int prev)
 		return (0);
 	if (f_out == 0)
 	{
+		signal(SIGINT, SIG_DFL);
+		signal(SIGQUIT, SIG_DFL);
 		if (prev != STDIN_FILENO)
 			close(prev);
 		out = run(ast, env, fd);
