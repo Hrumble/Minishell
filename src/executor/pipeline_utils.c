@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "executor.h"
+#include "libft.h"
 #include "parser.h"
 #include <stdlib.h>
 #include <sys/types.h>
@@ -34,6 +35,8 @@ t_ast	**flatten_pipeline(t_ast *pipeline)
 	int		size;
 
 	size = count_pipeline_programs(pipeline);
+	if (size > MAX_PROCESSES)
+		return (ft_putstr_fd("No.", 2), NULL);
 	programs = malloc((size + 1) * sizeof(t_ast *));
 	if (!programs)
 		return (0);
