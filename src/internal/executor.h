@@ -12,12 +12,12 @@
 
 #ifndef EXECUTOR_H
 # define EXECUTOR_H
-#include <sys/types.h>
 # define PATH_SIZE 100
 # define MAX_PROCESSES 100
 # define HEREDOC_FILE_PATH "/tmp/mshell_heredoc"
 
-#include "parser.h"
+# include <sys/types.h>
+# include "parser.h"
 
 typedef struct s_defaultredir
 {

@@ -21,7 +21,7 @@ static int	_build_binary_path(char *cmd, char *path, char *bin)
 {
 	int	cpy_out;
 
-	cpy_out = ft_strlcpy(bin, path, PATH_SIZE); 
+	cpy_out = ft_strlcpy(bin, path, PATH_SIZE);
 	if (cpy_out > PATH_SIZE - 1)
 		return (0);
 	bin[cpy_out] = '/';
@@ -57,7 +57,7 @@ static char	*_find_binary_in_path(char *buf)
 	return (free_split(path), (void *)0);
 }
 
-int (*get_builtin(char *buf))(char **, int, char **)
+int	(*get_builtin(char *buf))(char **a, int b, char **c)
 {
 	if (!ft_strcmp(buf, "echo"))
 		return (builtin_echo);

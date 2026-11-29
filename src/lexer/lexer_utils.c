@@ -34,4 +34,3 @@ int	ft_isquotes(int c)
 {
 	return (c == '\'' || c == '"');
 }
-

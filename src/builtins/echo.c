@@ -37,7 +37,7 @@ int	builtin_echo(char **av, int ac, char **env)
 		if (_is_n_flag(av[i]))
 			n_flag = 1;
 		else
-			break;
+			break ;
 		i++;
 	}
 	while (i < ac)

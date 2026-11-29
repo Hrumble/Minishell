@@ -21,7 +21,7 @@ int	count_pipeline_programs(t_ast *pipeline)
 	if (pipeline->type == AST_BINARYOP)
 	{
 		return (count_pipeline_programs(pipeline->s_bop.left)
-		+ count_pipeline_programs(pipeline->s_bop.right));
+			+ count_pipeline_programs(pipeline->s_bop.right));
 	}
 	return (1);
 }
@@ -54,7 +54,7 @@ int	run_standalone_program(t_ast *prgrm, char **env)
 	int		io[2];
 	pid_t	pid;
 	int		(*f)(char **, int, char **);
-	
+
 	io[0] = STDIN_FILENO;
 	io[1] = STDOUT_FILENO;
 	f = NULL;

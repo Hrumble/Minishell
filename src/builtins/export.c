@@ -37,10 +37,11 @@ static char	*_parse_key(char *buf)
 	char	*start;
 	char	*end;
 
-	start = end = buf;
+	start = buf;
+	end = buf;
 	if (ft_isdigit(*end))
 		return (NULL);
-	while(ft_isvar(*end))
+	while (ft_isvar(*end))
 		end++;
 	if (*end && *end != '=')
 		return (NULL);
@@ -52,7 +53,8 @@ static char	*_parse_val(char *buf)
 	char	*start;
 	char	*end;
 
-	start = end = buf;
+	start = buf;
+	end = buf;
 	while (ft_isvar(*end))
 		end++;
 	if (*end++ != '=')

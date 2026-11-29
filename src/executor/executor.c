@@ -21,13 +21,12 @@
 #include <unistd.h>
 #include <sys/wait.h>
 
-
 // calls execve with the argv and argc of the provided ast program
 static int	_exec_ast(t_ast *ast, char **env)
 {
 	int		res;
 	char	*binary;
-	
+
 	if (ast->s_prgrm.ac == 0)
 		return (0);
 	res = find_binary(ast->s_prgrm.argv[0], &binary);
@@ -51,7 +50,7 @@ static int	_exec_ast(t_ast *ast, char **env)
 static int	_exec_builtin(t_ast *prgrm, char **env, int fd[2])
 {
 	t_defaultredir	credirs;
-	int	(*f)(char **, int, char **);
+	int				(*f)(char **, int, char **);
 
 	f = NULL;
 	save_default_streams(&credirs);

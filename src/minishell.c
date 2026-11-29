@@ -47,7 +47,7 @@ static int	_exec_ast(t_ast **ast, char **buf)
 	return (1);
 }
 
-static int _read_loop(void)
+static int	_read_loop(void)
 {
 	t_ast	*ast;
 	char	*buf;
@@ -71,7 +71,8 @@ int	minishell(char **env)
 	if (!init_vtable(env))
 		return (0);
 	using_history();
-	while (_read_loop());
+	while (_read_loop())
+		;
 	clear_history();
 	free_vtable();
 	ft_putstr_fd("Bye bye...\n", 2);

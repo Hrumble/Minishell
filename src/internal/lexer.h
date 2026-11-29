@@ -12,7 +12,8 @@
 
 #ifndef LEXER_H
 # define LEXER_H
-#include "arena.h"
+
+# include "arena.h"
 # include <stddef.h>
 
 typedef enum e_tokentype
@@ -73,7 +74,8 @@ typedef struct s_token
 // Returns the next token in the string
 t_token		*next_token(t_lexerattr *attr);
 // Returns a new heap allocated token struct
-t_token		*new_token(t_tokentype type, char *ptr, size_t size, t_arena **arena);
+t_token		*new_token(t_tokentype type, char *ptr, size_t size,
+				t_arena **arena);
 // Returns a new heap allocated redir token
 t_token		*new_token_redir(t_redirtype type, t_arena **arena);
 // Returns a new allocated lexer attribute

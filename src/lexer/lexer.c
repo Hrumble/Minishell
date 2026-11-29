@@ -66,7 +66,7 @@ static t_token	*get_wrd_token(t_lexerattr *lattr)
 	}
 	if (wrd_start)
 		return (new_token(TK_WRD, wrd_start,
-					lattr->ptr - wrd_start, lattr->arena));
+				lattr->ptr - wrd_start, lattr->arena));
 	return (0);
 }
 

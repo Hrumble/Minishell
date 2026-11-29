@@ -16,14 +16,14 @@
 #include <stddef.h>
 #include <stdlib.h>
 
-t_list	**get_vtable()
+t_list	**get_vtable(void)
 {
 	static t_list	*vartable = 0;
 
 	return (&vartable);
 }
 
-int		declare_variable(char *key, char *val, int is_exported)
+int	declare_variable(char *key, char *val, int is_exported)
 {
 	t_list		*new;
 	t_list		**vartable;
@@ -71,7 +71,7 @@ int	remove_variable(char *key)
 	return (1);
 }
 
-char	**get_env()
+char	**get_env(void)
 {
 	t_list	*vartable;
 	size_t	i;

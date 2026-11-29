@@ -14,7 +14,7 @@
 #include "internal.h"
 #include "libft.h"
 
-void	print_vtable()
+void	print_vtable(void)
 {
 	t_list	*vtable;
 
@@ -22,7 +22,7 @@ void	print_vtable()
 	while (vtable)
 	{
 		ft_printf("%s=%s\n", *((t_variable *)vtable->content)->key,
-				*((t_variable *)vtable->content)->value);
+			*((t_variable *)vtable->content)->value);
 		vtable = vtable->next;
 	}
 }

@@ -12,10 +12,11 @@
 
 #ifndef PARSER_H
 # define PARSER_H
-#include "arena.h"
 # define ARGV_SIZE 100
 # define REDIR_SIZE 10
+
 # include "lexer.h"
+# include "arena.h"
 # include <stddef.h>
 
 typedef struct s_parserattr

@@ -23,13 +23,13 @@ int	set_redirection_stream(t_prgrmredir *redir)
 {
 	if (redir->type == REDIR_IN)
 		return (pipe_fd_to_file(STDIN_FILENO,
-					redir->target, O_RDONLY)); 
+				redir->target, O_RDONLY));
 	if (redir->type == REDIR_OUT)
 		return (pipe_fd_to_file(STDOUT_FILENO,
-					redir->target, O_WRONLY | O_CREAT | O_TRUNC)); 
+				redir->target, O_WRONLY | O_CREAT | O_TRUNC));
 	if (redir->type == REDIR_APPENDOUT)
 		return (pipe_fd_to_file(STDOUT_FILENO,
-					redir->target, O_WRONLY | O_APPEND | O_CREAT)); 
+				redir->target, O_WRONLY | O_APPEND | O_CREAT));
 	return (1);
 }
 

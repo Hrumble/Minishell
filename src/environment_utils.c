@@ -83,7 +83,7 @@ void	free_variable(t_variable *var)
 	free(var);
 }
 
-void	free_vtable()
+void	free_vtable(void)
 {
 	t_list	**vtable;
 

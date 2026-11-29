@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 16:17:38 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/21 16:06:54 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 11:56:11 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ int	expand_argv(t_ast	**prgrm)
 	while (i < ac)
 	{
 		n_prgrm->s_prgrm.argv[n_prgrm->s_prgrm.ac] = expand_buf(av[i++], 1, 1);
-		if (!n_prgrm->s_prgrm.argv[n_prgrm->s_prgrm.ac++])
+		if (!n_prgrm->s_prgrm.argv[n_prgrm->s_prgrm.ac])
 			return (free_ast(&n_prgrm), 0);
 	}
 	free_prgrm(prgrm);
@@ -121,7 +121,6 @@ int	expand_redir(t_ast	**prgrm)
 	i = 0;
 	while (i < (*prgrm)->s_prgrm.redir_size)
 	{
-
 		if ((*prgrm)->s_prgrm.redir[i]->type != REDIR_HEREDOC)
 		{
 			new_target = expand_buf((*prgrm)->s_prgrm.redir[i]->target, 1, 1);
@@ -130,7 +129,7 @@ int	expand_redir(t_ast	**prgrm)
 				return (0);
 		}
 		else
-			new_target = (*prgrm)->s_prgrm.redir[i]->target; 
+			new_target = (*prgrm)->s_prgrm.redir[i]->target;
 		(*prgrm)->s_prgrm.redir[i]->target = new_target;
 		i++;
 	}

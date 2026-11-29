@@ -18,7 +18,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-static int	_set_pwd()
+static int	_set_pwd(void)
 {
 	char	*old_dir;
 	char	*old_key;
@@ -78,4 +78,3 @@ int	builtin_cd(char **av, int ac, char **env)
 	}
 	return (!_set_dir(av[1]));
 }
-

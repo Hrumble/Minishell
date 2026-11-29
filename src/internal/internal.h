@@ -12,15 +12,16 @@
 
 #ifndef INTERNAL_H
 # define INTERNAL_H
-#include "libft.h"
-# include "parser.h"
 # define CMDLINE_BUFSIZE 10
 # define EXPANSION_SIZE 100
-# include <stddef.h>
 # define ACC_NOTFILE -1
 # define ACC_NOPERM -2
 # define ACC_NOEXIST -3
 # define ACC_OK 0
+
+# include "libft.h"
+# include "parser.h"
+# include <stddef.h>
 
 typedef struct s_lineinput
 {
@@ -73,13 +74,13 @@ char		*expand_buf(char *buf, int expand_env, int expand_quotes);
 // Environment
 
 // returns the vartable.
-t_list		**get_vtable();
+t_list		**get_vtable(void);
 // returns the value of a variable inside the vtable
 char		*vtable_get(char *buf);
 // Returns a reference to a given variable if it exists, NULL ortherwise
 t_variable	*seek_variable(char *key);
 // frees the vartable
-void		free_vtable();
+void		free_vtable(void);
 // Adds the variable with the provided key and value to the vartable
 // returns 0 on failure
 int			declare_variable(char *key, char *val, int isexported);
@@ -87,7 +88,7 @@ int			declare_variable(char *key, char *val, int isexported);
 // returns 1 if found else 0
 int			remove_variable(char *key);
 // returns the environment null terminated array built from the vartable
-char		**get_env();
+char		**get_env(void);
 // Creates a new t_variable struct with the provided key val pair
 t_variable	*new_variable(char *key, char *val, int is_exported);
 // Frees a variable
@@ -121,8 +122,8 @@ t_ast		*parse_user_input(char *input);
 // Exit status
 
 // returns the current exit status
-int	get_exit_status();
+int			get_exit_status(void);
 // Sets the exit status
-void	set_exit_status(int status);
+void		set_exit_status(int status);
 
 #endif

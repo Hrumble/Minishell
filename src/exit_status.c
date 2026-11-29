@@ -10,14 +10,14 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-static int	*_get_exit_status()
+static int	*_get_exit_status(void)
 {
-	static int exit_status = 0;
-	
+	static int	exit_status = 0;
+
 	return (&exit_status);
 }
 
-int	get_exit_status()
+int	get_exit_status(void)
 {
 	return (*_get_exit_status());
 }

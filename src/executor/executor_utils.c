@@ -62,7 +62,7 @@ void	await_processes(pid_t *processes, int size)
 {
 	int	i;
 	int	status;
-	
+
 	if (size >= MAX_PROCESSES)
 		return ;
 	i = 0;

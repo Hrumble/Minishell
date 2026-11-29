@@ -34,12 +34,12 @@ static t_arena	*_arena_realloc(t_arena **a)
 static char	*_get_next_aligned_address(t_arena *a, size_t alignment)
 {
 	uintptr_t	address;
-	char 		*aligned_address;
+	char		*aligned_address;
 	size_t		padding;
 
 	if (!a)
 		return (0);
-	address = (uintptr_t)a->ptr; 
+	address = (uintptr_t)a->ptr;
 	padding = (alignment - (address % alignment)) % alignment;
 	aligned_address = (char *)address + padding;
 	return (aligned_address);
@@ -66,13 +66,13 @@ void	*arena_alloc(t_arena **a, size_t size, size_t alignment)
 	if (!a || !*a)
 		return (0);
 	aligned_address = _get_next_aligned_address(*a, alignment);
-	size_left = (*a)->offset + (*a)->capacity - aligned_address; 
+	size_left = (*a)->offset + (*a)->capacity - aligned_address;
 	while (size_left < 0 || (size_t)size_left < size)
 	{
 		if (!_arena_realloc(a))
 			return (0);
 		aligned_address = _get_next_aligned_address(*a, alignment);
-		size_left = (*a)->offset + (*a)->capacity - aligned_address; 
+		size_left = (*a)->offset + (*a)->capacity - aligned_address;
 	}
 	(*a)->ptr = aligned_address + size;
 	return (aligned_address);
