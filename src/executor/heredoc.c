@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 08:58:19 by user              #+#    #+#             */
-/*   Updated: 2026/11/29 22:11:33 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 22:26:37 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,8 @@ static char	*_read_and_expand(char *delim, int should_expand)
 	{
 		expanded = expand_buf_single(buf, EX_ENV);
 		free(buf);
+		if (!expanded)
+			return (ft_strdup(""));
 		return (expanded);
 	}
 	return (buf);
@@ -83,15 +85,16 @@ static int	_read_until_delim(int fd, char *delim)
 	buf = _read_and_expand(delim, should_expand);
 	while (buf)
 	{
+		if (g_sig == SIGINT)
+		{
+			free(buf);
+			set_exit_status(130);
+			break ;
+		}
 		write(fd, buf, ft_strlen(buf));
 		write(fd, "\n", 1);
 		free(buf);
 		buf = _read_and_expand(delim, should_expand);
-		if (g_sig == SIGINT)
-		{
-			set_exit_status(130);
-			break ;
-		}
 	}
 	free(delim);
 	return (1);

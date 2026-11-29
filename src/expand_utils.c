@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 16:47:57 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/29 22:09:48 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 22:21:07 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,8 @@ int	new_bufexpand(t_bufexpand2 *ex, char *buf)
 {
 	ex->buf = buf;
 	ex->expanded = NULL;
-	ex->current_ex = ft_calloc(sizeof(char), ft_strlen(buf));
-	ex->current_ex_size = ft_strlen(buf);
+	ex->current_ex = ft_calloc(sizeof(char), ft_strlen(buf) + 1);
+	ex->current_ex_size = ft_strlen(buf) + 1;
 	ex->state = EX_STNONE;
 	ex->had_quotes = 0;
 	return (ex->current_ex != NULL);

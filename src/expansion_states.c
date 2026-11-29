@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 22:02:13 by user              #+#    #+#             */
-/*   Updated: 2026/11/29 22:02:36 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 22:16:01 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ int	exstate_default(t_bufexpand2 *ex, int flags)
 		if (!append_to_buf(ex, get_env_expansion(ex), -1, 1))
 			return (0);
 	}
-	else if (*ex->buf == ' ' && !ex->had_quotes)
+	else if (*ex->buf == ' ' && !ex->had_quotes && flags & EX_SPACES)
 	{
 		if (!add_expansion_to_list(ex))
 			return (0);

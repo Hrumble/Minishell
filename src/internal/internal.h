@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 17:44:00 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/29 22:08:39 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 22:15:38 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # define ACC_OK 0
 # define EX_QUOTES 1
 # define EX_ENV 2
+# define EX_SPACES 4
 
 # include "libft.h"
 # include "parser.h"
