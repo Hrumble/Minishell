@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 08:58:19 by user              #+#    #+#             */
-/*   Updated: 2026/11/29 11:45:47 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 22:11:33 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static int	_expand_delimiter(char **delim)
 	size_t	len;
 
 	len = ft_strlen(*delim);
-	expanded = expand_buf(*delim, 0, 1);
+	expanded = expand_buf_single(*delim, EX_QUOTES);
 	if (!expanded)
 		return (-1);
 	*delim = expanded;
@@ -64,7 +64,7 @@ static char	*_read_and_expand(char *delim, int should_expand)
 		return (free(buf), NULL);
 	if (should_expand)
 	{
-		expanded = expand_buf(buf, 1, 0);
+		expanded = expand_buf_single(buf, EX_ENV);
 		free(buf);
 		return (expanded);
 	}

@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 17:44:00 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/29 11:20:53 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 22:08:39 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,19 @@
 # define ACC_NOPERM -2
 # define ACC_NOEXIST -3
 # define ACC_OK 0
+# define EX_QUOTES 1
+# define EX_ENV 2
 
 # include "libft.h"
 # include "parser.h"
 # include <stddef.h>
+
+typedef enum e_exstate
+{
+	EX_STNONE,
+	EX_STSINGLE,
+	EX_STDOUBLE,
+}	t_exstate;
 
 typedef struct s_lineinput
 {
@@ -38,6 +47,16 @@ typedef struct s_bufexpand
 	int		flags;
 }	t_bufexpand;
 
+typedef struct s_bufexpand2
+{
+	t_list		*expanded;
+	char		*current_ex;
+	int			had_quotes;
+	size_t		current_ex_size;
+	char		*buf;
+	t_exstate	state;
+}	t_bufexpand2;
+
 typedef struct s_variable
 {
 	char	*key;
@@ -53,23 +72,27 @@ char		*find_matching_char(char *quote_pos);
 
 // Expansions
 
+int			exstate_default(t_bufexpand2 *ex, int flags);
+int			exstate_double(t_bufexpand2 *ex, int flags);
+int			exstate_single(t_bufexpand2 *ex, int flags);
+int			append_to_buf(t_bufexpand2 *ex, char *src,
+				size_t len, int should_free);
+int			alloc_expansion(t_bufexpand2 *ex);
+int			resize_expansion(t_bufexpand2 *ex);
+char		*get_env_expansion(t_bufexpand2 *ex);
+int			add_expansion_to_list(t_bufexpand2 *ex);
+// Expands a buffer, but only keeps the first of the list
+char		*expand_buf_single(char *buf, int flags);
 // Expands the program arguments
 int			expand_argv(t_ast	**prgrm);
 // Expands all the redirections of a program
 int			expand_redir(t_ast	**prgrm);
-// Resizes the expansion char
-int			resize_expansion(t_bufexpand *ex, size_t env_size, size_t i);
-// Copies the expanded environment var into the expanded char *
-int			env_expansioncpy(t_bufexpand *ex, char *env, size_t *i);
 // sets up program expansion
 t_ast		*setup_expansion(t_ast **prgrm);
-// sets up buffer expansion
-int			setup_buf_expansion(t_bufexpand *ex, size_t *i, char *buf);
 // Assigns a character at pos i to the expansion buf
 int			expand_assign_character(t_bufexpand *ex, char c, size_t i);
-// Returns a new string with the expanded buffer. if expand_env is set
-// to true, the environment ($) is also expanded, else only the quotes
-char		*expand_buf(char *buf, int expand_env, int expand_quotes);
+// Creates a linked list with the expanded buffer
+t_list		*expand_buf(char *buf, int flags);
 
 // Environment
 
@@ -91,6 +114,8 @@ int			remove_variable(char *key);
 char		**get_env(void);
 // Creates a new t_variable struct with the provided key val pair
 t_variable	*new_variable(char *key, char *val, int is_exported);
+int			assign_expanded_argv(char	**oldav, int oldac,
+				char **newav, int *newac);
 // Frees a variable
 void		free_variable(t_variable *var);
 // converts a variable to string
@@ -118,6 +143,8 @@ void		set_prompt_signal(void (*prompthandler)(int));
 void		set_exec_signal(void);
 void		sig_heredoc_handler(int sig);
 t_ast		*parse_user_input(char *input);
+// Noop noop, noop noop noop noop. (Noop/Noop...)
+void		lstclear_noop(void *);
 
 // Exit status
 

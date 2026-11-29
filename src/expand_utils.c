@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 16:47:57 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/15 17:20:46 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 22:09:48 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,29 +15,6 @@
 #include "parser.h"
 #include <stddef.h>
 #include <stdlib.h>
-
-int	expand_assign_character(t_bufexpand *ex, char c, size_t i)
-{
-	if (!resize_expansion(ex, 1, i))
-		return (0);
-	ex->expanded[i] = c;
-	return (1);
-}
-
-int	resize_expansion(t_bufexpand *ex, size_t env_size, size_t i)
-{
-	char	*new;
-
-	while (env_size > (ex->exsize - i))
-	{
-		new = ft_realloc(ex->expanded, ex->exsize * 2, ex->exsize);
-		if (!new)
-			return (0);
-		ex->exsize = ex->exsize * 2;
-		ex->expanded = new;
-	}
-	return (1);
-}
 
 t_ast	*setup_expansion(t_ast **prgrm)
 {
@@ -55,30 +32,67 @@ t_ast	*setup_expansion(t_ast **prgrm)
 	return (n_prgrm);
 }
 
-int	setup_buf_expansion(t_bufexpand *ex, size_t *i, char *buf)
+int	new_bufexpand(t_bufexpand2 *ex, char *buf)
 {
-	if (!buf)
-		return (0);
-	ex->exsize = ft_strlen(buf);
-	ex->flags = 0;
 	ex->buf = buf;
-	ex->expanded = malloc(ex->exsize * sizeof(char));
-	*i = 0;
-	if (!ex->expanded)
+	ex->expanded = NULL;
+	ex->current_ex = ft_calloc(sizeof(char), ft_strlen(buf));
+	ex->current_ex_size = ft_strlen(buf);
+	ex->state = EX_STNONE;
+	ex->had_quotes = 0;
+	return (ex->current_ex != NULL);
+}
+
+int		add_expansion_to_list(t_bufexpand2 *ex)
+{
+	t_list	*new;
+
+	if (ft_strlen(ex->current_ex) == 0 && !ex->had_quotes)
+	{
+		free(ex->current_ex);
+		new = ft_lstnew(NULL);
+	}
+	else
+		new = ft_lstnew(ex->current_ex);
+	if (!new)
 		return (0);
+	ft_lstadd_back(&ex->expanded, new);
+	ex->current_ex = NULL;
 	return (1);
 }
 
-int	env_expansioncpy(t_bufexpand *ex, char *env, size_t *i)
+t_list	*expand_buf(char *buf, int flags)
 {
-	size_t	env_len;
+	int			(*const states[3])(t_bufexpand2 *, int flags) = {
+		exstate_default,
+		exstate_single,
+		exstate_double,
+	};
+	t_bufexpand2	ex;
 
-	if (!env)
+	if (!new_bufexpand(&ex, buf))
 		return (0);
-	env_len = ft_strlen(env);
-	if (!resize_expansion(ex, env_len, *i))
+	while (*ex.buf)
+	{
+		if (!states[ex.state](&ex, flags))
+			return (ft_lstclear(&ex.expanded, free),
+					free(ex.current_ex), NULL);
+	}
+	if (ex.current_ex)
+		add_expansion_to_list(&ex);
+	return (ex.expanded);
+}
+
+char	*expand_buf_single(char *buf, int flags)
+{
+	char	*single;
+	t_list	*expanded;
+
+	expanded = expand_buf(buf, flags);
+	if (!expanded)
 		return (0);
-	ft_memcpy(&(ex->expanded[*i]), env, env_len);
-	*i += env_len;
-	return (1);
+	single = expanded->content;
+	ft_lstclear(&expanded->next, free);
+	ft_lstdelone(expanded, lstclear_noop);
+	return (single);
 }

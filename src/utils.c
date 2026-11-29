@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:14:13 by user              #+#    #+#             */
-/*   Updated: 2026/11/29 11:50:00 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 22:08:47 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,4 +48,9 @@ t_ast	*parse_user_input(char *input)
 		|| !ast_map(&ast, expand_redir))
 		free_ast(&ast);
 	return (ast);
+}
+
+void	lstclear_noop(void *a)
+{
+	(void)a;
 }
