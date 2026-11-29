@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 17:44:00 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/29 22:15:38 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 22:30:08 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -145,7 +145,7 @@ void		set_exec_signal(void);
 void		sig_heredoc_handler(int sig);
 t_ast		*parse_user_input(char *input);
 // Noop noop, noop noop noop noop. (Noop/Noop...)
-void		lstclear_noop(void *);
+void		lstclear_noop(void *noop);
 
 // Exit status
 

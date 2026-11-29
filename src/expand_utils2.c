@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 16:03:50 by user              #+#    #+#             */
-/*   Updated: 2026/11/29 22:03:32 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 22:29:44 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ char	*get_env_expansion(t_bufexpand2 *ex)
 	while (ft_isvar(*ex->buf) && *ex->buf != '$')
 		env_name[i++] = *ex->buf++;
 	env_name[i] = 0;
-	return(vtable_get(env_name));
+	return (vtable_get(env_name));
 }
 
 int	resize_expansion(t_bufexpand2 *ex)

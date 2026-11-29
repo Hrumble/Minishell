@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 16:17:38 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/29 22:10:46 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 22:31:50 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static int	_assign_expanded_argv(char	**oldav, int oldac,
 	return (1);
 }
 
-static int _assign_expanded_redir(t_prgrmredir **redirs, int size)
+static int	_assign_expanded_redir(t_prgrmredir **redirs, int size)
 {
 	char	*expanded_target;
 	int		i;
@@ -78,8 +78,8 @@ int	expand_argv(t_ast	**prgrm)
 	if (!n_prgrm)
 		return (0);
 	if (!_assign_expanded_argv((*prgrm)->s_prgrm.argv,
-		(*prgrm)->s_prgrm.ac, n_prgrm->s_prgrm.argv,
-		&n_prgrm->s_prgrm.ac))
+			(*prgrm)->s_prgrm.ac, n_prgrm->s_prgrm.argv,
+			&n_prgrm->s_prgrm.ac))
 		return (free(n_prgrm), 0);
 	free_prgrm(prgrm);
 	*prgrm = n_prgrm;

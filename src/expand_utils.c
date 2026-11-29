@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 16:47:57 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/29 22:21:07 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 22:31:22 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int	new_bufexpand(t_bufexpand2 *ex, char *buf)
 	return (ex->current_ex != NULL);
 }
 
-int		add_expansion_to_list(t_bufexpand2 *ex)
+int	add_expansion_to_list(t_bufexpand2 *ex)
 {
 	t_list	*new;
 
@@ -63,12 +63,12 @@ int		add_expansion_to_list(t_bufexpand2 *ex)
 
 t_list	*expand_buf(char *buf, int flags)
 {
-	int			(*const states[3])(t_bufexpand2 *, int flags) = {
+	int				(*const states[3])(t_bufexpand2 *, int flags) = {
 		exstate_default,
 		exstate_single,
 		exstate_double,
 	};
-	t_bufexpand2	ex;
+	t_bufexpand2			ex;
 
 	if (!new_bufexpand(&ex, buf))
 		return (0);
@@ -76,7 +76,7 @@ t_list	*expand_buf(char *buf, int flags)
 	{
 		if (!states[ex.state](&ex, flags))
 			return (ft_lstclear(&ex.expanded, free),
-					free(ex.current_ex), NULL);
+				free(ex.current_ex), NULL);
 	}
 	if (ex.current_ex)
 		add_expansion_to_list(&ex);
