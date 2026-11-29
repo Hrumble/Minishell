@@ -105,7 +105,7 @@ int	expand_argv(t_ast	**prgrm)
 	while (i < ac)
 	{
 		n_prgrm->s_prgrm.argv[n_prgrm->s_prgrm.ac] = expand_buf(av[i++], 1, 1);
-		if (!n_prgrm->s_prgrm.argv[n_prgrm->s_prgrm.ac])
+		if (!n_prgrm->s_prgrm.argv[n_prgrm->s_prgrm.ac++])
 			return (free_ast(&n_prgrm), 0);
 	}
 	free_prgrm(prgrm);
