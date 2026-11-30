@@ -65,8 +65,10 @@ static int	_set_program_io(t_ast **programs, int io[2], int *prev)
 		if (pipe(pipe_io) < 0)
 			return (0);
 		io[1] = pipe_io[1];
+		*prev = pipe_io[0];
 	}
-	*prev = pipe_io[0];
+	else
+		*prev = -1;
 	return (1);
 }
 

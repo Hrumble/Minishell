@@ -2,7 +2,7 @@ CC = cc
 INCLUDES = -Iinclude -I./lib/libft/include/ -I./src/internal/
 
 # REMOVE THE FOLLOWING LINE
-INCLUDES += -I./src/.debug/
+# INCLUDES += -I./src/.debug/
 
 CFLAGS = -Wall -Wextra -Werror -g3 -fsanitize=address
 
@@ -36,14 +36,9 @@ NAME = minishell
 
 all: $(NAME)
 
-test: libs $(TESTOBJECTS) $(DEBUGOBJECTS)
-	$(CC) $(CFLAGS) $(INCLUDES) $(TESTOBJECTS) \
-		$(DEBUGOBJECTS) $(LDFLAGS) $(LDLIBS) -o ms_test
-	./ms_test
-
-$(NAME): libs $(OBJECTS) $(DEBUGOBJECTS)
+$(NAME): libs $(OBJECTS)
 	$(CC) $(CFLAGS) $(INCLUDES) $(OBJECTS) \
-		$(DEBUGOBJECTS) $(LDFLAGS) $(LDLIBS) -o $(NAME)
+		$(LDFLAGS) $(LDLIBS) -o $(NAME)
 
 %.o: %.c
 	$(CC) -c $(CFLAGS) $(INCLUDES) $< -o $@
