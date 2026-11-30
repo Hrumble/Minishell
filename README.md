@@ -28,7 +28,7 @@ $ make fclean
 
 # Resources
 
-- (POSIX Bash reference)[https://www.gnu.org/software/bash/manual/html_node/Bash-POSIX-Mode.html]
+- [POSIX Bash reference](https://www.gnu.org/software/bash/manual/html_node/Bash-POSIX-Mode.html)
 - A.I Was used to figure out what the hell was going on with pipes and file descriptors.
 
 # Information
