@@ -122,7 +122,7 @@ void		free_variable(t_variable *var);
 // converts a variable to string
 char		*tostr__variable(t_variable *var);
 // initializes the variable table with the provided env
-t_list		**init_vtable(char **env);
+t_list		**init_vtable();
 
 // Utils
 // Copies a string array

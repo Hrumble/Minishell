@@ -31,6 +31,7 @@ static void	_sig_prompt_handler(int signum)
 		rl_on_new_line();
 		rl_replace_line("", 0);
 		rl_redisplay();
+		history_set_pos(0);
 		set_exit_status(130);
 	}
 }
@@ -53,7 +54,7 @@ static int	_read_loop(void)
 	char	*buf;
 
 	set_prompt_signal(_sig_prompt_handler);
-	buf = readline("\033[33mmetasex>\033[0m ");
+	buf = readline("\001\033[33\002mmetasex>\001\033[0m\002 ");
 	if (!buf)
 		return (free(buf), 0);
 	if (!*buf)
@@ -68,7 +69,8 @@ static int	_read_loop(void)
 
 int	minishell(char **env)
 {
-	if (!init_vtable(env))
+	(void)env;
+	if (!init_vtable())
 		return (0);
 	using_history();
 	while (_read_loop())

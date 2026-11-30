@@ -1,50 +1,32 @@
-*bla bla bla*
+*This project has been created as part of the 42 curriculum by ngero.*
 
-# Features
-- Line editing: OK
-- Lexing: OK
-- Parsing: OK
-- Expansion (env vars): OK
-- Execution: OK
-- Builtins : OK
-- Pipes and redirections: OK
-- Exit status : OK
-- HEREDOCS : OK
-- History : OK
+# Description
+**Minishell** is a miniature implementation of bash, my own beautiful little shell. It's rough around the edges, but imperfections are what give love hold.
 
-- <C-x>(x being any key): NONE
+# Instructions
+*After pulling this git repository, ensure you run `git submodule init` as this repo also depends on the libft library.*
 
-## Builtins
-- `echo`: OK
-- `exit`: OK
-- `which`: OK
-- `cd`: OK
-- `export`: OK
-- `env`: OK
-- `unset`: OK
+## Building from source
+Run:
+```sh
+$ make
+```
+to build the shell, it should produce an executable called `minishell`, run it with `./minishell`
 
-- `pwd`: NONE (external)
+*`./minishell` takes no arguments.*
 
-# Issues
-- Half the freeing doesn't work.
+## Cleaning
+To clean the build artefacts run
+```sh
+$ make clean
+```
 
-# TODO
-- [x] Lexer, handle fix: quote handling
-- [x] Expansions, fix: quote handling
-- [x] Redirections, fix: redirections must not happen on the fork, they must happen before executing and after parsing
-- [x] History, save command history
-- [x] History, cycle through command history
-- [x] History, free history
-- [x] Heredocs, handle normal delimiter
-- [x] Heredocs, unquoted delim -> expand $VAR in body (e.g. << EOF)
-- [x] Heredocs, quoted delim -> do **not** $VAR in body (e.g. << "EOF")
-- [x] Heredocs, handle multiple (e.g. cat << A << B)
-- [x] Heredocs, handle pipeline (e.g. grep hello << A | grep lo)
-- [x] Heredocs, handle redirection (e.g. cat << A > file.txt | cat << B > file1.txt)
-- [x] Heredocs, handle pipeline chained heredocs (e.g. cat << EOF | grep << EOF) in that case, grep disregards the output of cat, and takes << as stdin only
+And to also remove the executable
+```sh
+$ make fclean
+```
 
-- [ ] which command, fix: prints directory if directory is passed as param
-- [ ] Redirections, fix: pretty sure none of the file descriptors are closed after redir
-- [ ] Exit builtin command doesn't free anything
-- [ ] Lexer, fix: does not error on invalid characters, just returns (0) which stands for eof
-- [ ] exit code on no exec perm is 126 not 127
+# Resources
+
+- [https://www.gnu.org/software/bash/manual/html_node/Bash-POSIX-Mode.html | POSIX Bash Reference]
+

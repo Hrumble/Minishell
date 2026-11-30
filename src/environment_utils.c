@@ -15,25 +15,26 @@
 #include <stddef.h>
 #include <stdlib.h>
 
-t_list	**init_vtable(char **env)
+t_list	**init_vtable(void)
 {
 	char	*vstart;
 	char	*key;
 	t_list	**vtable;
+	extern char	**environ;
 
 	vtable = get_vtable();
-	while (*env)
+	while (*environ)
 	{
-		vstart = ft_strchr(*env, '=');
+		vstart = ft_strchr(*environ, '=');
 		if (!vstart)
 			return (NULL);
-		key = ft_substr(*env, 0, vstart - *env);
+		key = ft_substr(*environ, 0, vstart - *environ);
 		if (!key)
 			return (NULL);
 		vstart++;
 		if (!declare_variable(key, ft_strdup(vstart), 1))
 			return (free(key), NULL);
-		env++;
+		environ++;
 	}
 	return (vtable);
 }
