@@ -40,3 +40,9 @@ $ make fclean
 - Minishell is beautiful.
 
 The expansion also uses a state machine, which is really cool because I did not know you could have state machines in **C**. Definitely check it out.
+
+# This project's pin of shame:
+
+> The abstraction layer just moved somewhere else. It’s like saying “OOP killed the Cobol job market”. Now we no longer need people who code the product, we need people who build the machine that codes the product. 
+
+- [habfranco](https://www.reddit.com/r/ClaudeCode/comments/1weyati/claude_is_killing_the_coding_job_market/#:~:text=The%20abstraction,product%2E)
