@@ -17,7 +17,6 @@ int	exstate_single(t_bufexpand2 *ex, int flags)
 	(void)flags;
 	if (*ex->buf == '\'')
 	{
-		ex->had_quotes = 1;
 		ex->buf++;
 		ex->state = EX_STNONE;
 		return (1);
@@ -30,9 +29,9 @@ int	exstate_single(t_bufexpand2 *ex, int flags)
 int	exstate_double(t_bufexpand2 *ex, int flags)
 {
 	(void)flags;
+	ex->had_quotes = 1;
 	if (*ex->buf == '\"')
 	{
-		ex->had_quotes = 1;
 		ex->buf++;
 		ex->state = EX_STNONE;
 		return (1);
@@ -40,7 +39,7 @@ int	exstate_double(t_bufexpand2 *ex, int flags)
 	if (*ex->buf == '$' && ft_isvar(ex->buf[1]))
 	{
 		ex->buf++;
-		if (!append_to_buf(ex, get_env_expansion(ex), -1, 1))
+		if (!get_env_expansion(ex, flags))
 			return (0);
 	}
 	else
@@ -73,15 +72,8 @@ int	exstate_default(t_bufexpand2 *ex, int flags)
 	else if (flags & EX_ENV && *ex->buf == '$' && ft_isvar(ex->buf[1]))
 	{
 		ex->buf++;
-		if (!append_to_buf(ex, get_env_expansion(ex), -1, 1))
+		if (!get_env_expansion(ex, flags))
 			return (0);
-	}
-	else if (*ex->buf == ' ' && !ex->had_quotes && flags & EX_SPACES)
-	{
-		if (!add_expansion_to_list(ex))
-			return (0);
-		while (*ex->buf == ' ')
-			ex->buf++;
 	}
 	else
 		if (!append_to_buf(ex, ex->buf++, 1, 0))

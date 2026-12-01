@@ -16,7 +16,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 
-char	*get_env_expansion(t_bufexpand2 *ex)
+static char	*_get_envvar_name(t_bufexpand2 *ex)
 {
 	int		i;
 	char	env_name[50];
@@ -26,6 +26,30 @@ char	*get_env_expansion(t_bufexpand2 *ex)
 		env_name[i++] = *ex->buf++;
 	env_name[i] = 0;
 	return (vtable_get(env_name));
+}
+
+int	get_env_expansion(t_bufexpand2 *ex, int flags)
+{
+	char	*var;
+	char	*sk;
+
+	var = _get_envvar_name(ex);
+	if (!var)
+		return (1);
+	sk = var;
+	while (*sk)
+	{
+		if (*sk == ' ' && !ex->had_quotes && flags & EX_SPACES)
+		{
+			if (!add_expansion_to_list(ex))
+				return (free(var), 0);
+			while (*sk == ' ')
+				sk++;
+		}
+		else if (!append_to_buf(ex, sk++, 1, 0))
+			return (free(var), 0);
+	}
+	return (free(var), 1);
 }
 
 int	resize_expansion(t_bufexpand2 *ex)

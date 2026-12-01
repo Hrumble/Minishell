@@ -80,7 +80,7 @@ int			append_to_buf(t_bufexpand2 *ex, char *src,
 				size_t len, int should_free);
 int			alloc_expansion(t_bufexpand2 *ex);
 int			resize_expansion(t_bufexpand2 *ex);
-char		*get_env_expansion(t_bufexpand2 *ex);
+int			get_env_expansion(t_bufexpand2 *ex, int flags);
 int			add_expansion_to_list(t_bufexpand2 *ex);
 // Expands a buffer, but only keeps the first of the list
 char		*expand_buf_single(char *buf, int flags);

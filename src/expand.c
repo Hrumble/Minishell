@@ -28,7 +28,7 @@ static int	_assign_expanded_argv(char	**oldav, int oldac,
 	*newac = 0;
 	while (i < oldac)
 	{
-		expanded = expand_buf(oldav[i], EX_QUOTES | EX_ENV);
+		expanded = expand_buf(oldav[i], EX_QUOTES | EX_ENV | EX_SPACES);
 		sk = expanded;
 		while (sk)
 		{
@@ -59,7 +59,7 @@ static int	_assign_expanded_redir(t_prgrmredir **redirs, int size)
 		else
 		{
 			expanded_target = expand_buf_single(
-					redirs[i]->target, EX_QUOTES | EX_ENV);
+					redirs[i]->target, EX_QUOTES | EX_ENV | EX_SPACES);
 			free(redirs[i]->target);
 			if (!expanded_target)
 				return (0);
