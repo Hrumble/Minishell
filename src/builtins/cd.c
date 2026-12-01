@@ -42,8 +42,12 @@ static int	_set_pwd(void)
 
 static int	_set_dir(char *dir)
 {
+	int	is_var;
+
+	is_var = 0;
 	if (*dir == '-')
 	{
+		is_var = 1;
 		dir = vtable_get("OLDPWD");
 		if (!dir)
 			return (0);
@@ -53,6 +57,8 @@ static int	_set_dir(char *dir)
 		perror("cd");
 		return (0);
 	}
+	if (is_var)
+		free(dir);
 	if (!_set_pwd())
 		return (0);
 	return (1);
@@ -61,15 +67,18 @@ static int	_set_dir(char *dir)
 int	builtin_cd(char **av, int ac, char **env)
 {
 	char	*home;
+	int		ok;
 
 	(void)env;
 	(void)av;
 	if (ac < 2)
 	{
-		home = getenv("HOME");
+		home = vtable_get("HOME");
 		if (!home)
 			return (1);
-		return (_set_dir(home));
+		ok = _set_dir(home);
+		free(home);
+		return (ok);
 	}
 	if (ac > 2)
 	{
