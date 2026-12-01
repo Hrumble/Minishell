@@ -6,13 +6,14 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 17:58:51 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/29 11:23:22 by user             ###   ########.fr       */
+/*   Updated: 2026/12/01 21:26:00 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "executor.h"
 #include "ft_printf.h"
 #include "internal.h"
+#include "libft.h"
 #include "get_next_line.h"
 #include "minishell.h"
 #include "libft.h"
@@ -59,6 +60,9 @@ static char *_read_input(int fd)
 	next_line = get_next_line(fd);
 	if (next_line == 0)
 		return (0);
+	nl_ptr = ft_strchr(next_line, '#');
+	if (nl_ptr)
+		*nl_ptr = 0;
 	nl_ptr = ft_strchr(next_line, '\n');
 	if (nl_ptr)
 		*nl_ptr = 0;
@@ -74,7 +78,7 @@ static int	_read_loop(int fd)
 	buf = _read_input(fd);
 	if (!buf)
 		return (free(buf), 0);
-	if (!*buf)
+	if (ft_isemptystr(buf))
 		return (free(buf), 1);
 	add_history(buf);
 	ast = parse_user_input(buf);
