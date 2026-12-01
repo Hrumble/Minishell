@@ -44,6 +44,7 @@ $(NAME): libs $(OBJECTS)
 	$(CC) -c $(CFLAGS) $(INCLUDES) $< -o $@
 
 libs:
+	git submodule update --init --recursive
 	$(MAKE) -C $(LIB_DIR)
 
 clean:
