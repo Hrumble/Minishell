@@ -14,6 +14,6 @@
 # define MINISHELL_H
 
 // Launches the minishell process
-int			minishell(char **env);
+int			minishell(char **env, int it_mode);
 
 #endif

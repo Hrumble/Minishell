@@ -13,6 +13,7 @@
 #include "executor.h"
 #include "ft_printf.h"
 #include "internal.h"
+#include "get_next_line.h"
 #include "minishell.h"
 #include "libft.h"
 #include "parser.h"
@@ -48,13 +49,29 @@ static int	_exec_ast(t_ast **ast, char **buf)
 	return (1);
 }
 
-static int	_read_loop(void)
+static char *_read_input(int fd)
+{
+	char	*next_line;
+	char	*nl_ptr;
+
+	if (fd < 0)
+		return (readline("\001\033[33\002mmetasex>\001\033[0m\002 "));
+	next_line = get_next_line(fd);
+	if (next_line == 0)
+		return (0);
+	nl_ptr = ft_strchr(next_line, '\n');
+	if (nl_ptr)
+		*nl_ptr = 0;
+	return (next_line);
+}
+
+static int	_read_loop(int fd)
 {
 	t_ast	*ast;
 	char	*buf;
 
 	set_prompt_signal(_sig_prompt_handler);
-	buf = readline("\001\033[33\002mmetasex>\001\033[0m\002 ");
+	buf = _read_input(fd);
 	if (!buf)
 		return (free(buf), 0);
 	if (!*buf)
@@ -67,16 +84,15 @@ static int	_read_loop(void)
 	return (cleanup(&ast, &buf), 1);
 }
 
-int	minishell(char **env)
+int	minishell(char **env, int fd)
 {
 	(void)env;
 	if (!init_vtable())
 		return (0);
 	using_history();
-	while (_read_loop())
+	while (_read_loop(fd))
 		;
 	clear_history();
 	free_vtable();
-	ft_putstr_fd("Bye bye...\n", 2);
 	return (1);
 }
