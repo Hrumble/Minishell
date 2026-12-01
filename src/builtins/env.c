@@ -16,13 +16,15 @@
 
 void	print_vtable(void)
 {
-	t_list	*vtable;
+	t_variable	*var;
+	t_list		*vtable;
 
 	vtable = *get_vtable();
 	while (vtable)
 	{
-		ft_printf("%s=%s\n", *((t_variable *)vtable->content)->key,
-			*((t_variable *)vtable->content)->value);
+		var = (t_variable *)vtable->content;
+		if (should_add_to_env(var))
+			ft_printf("%s=%s\n", var->key, var->value);
 		vtable = vtable->next;
 	}
 }

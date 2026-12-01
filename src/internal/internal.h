@@ -123,6 +123,9 @@ void		free_variable(t_variable *var);
 char		*tostr__variable(t_variable *var);
 // initializes the variable table with the provided env
 t_list		**init_vtable();
+// wether or not this variable should be exported and passed to a
+// child process
+int			should_add_to_env(t_variable *var);
 
 // Utils
 // Copies a string array

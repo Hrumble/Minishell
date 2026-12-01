@@ -27,3 +27,8 @@ t_variable	*seek_variable(char *key)
 	}
 	return (NULL);
 }
+
+int	should_add_to_env(t_variable *var)
+{
+	return (var->exported && var->value != NULL);
+}

@@ -10,6 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "ft_printf.h"
 #include "internal.h"
 #include "lexer.h"
 #include "libft.h"
@@ -43,7 +44,7 @@ static char	*_parse_key(char *buf)
 		return (NULL);
 	while (ft_isvar(*end))
 		end++;
-	if (*end && *end != '=')
+	if (*end && *end != '=' && !ft_isvar(*end))
 		return (NULL);
 	return (ft_substr(buf, 0, end - start));
 }
@@ -57,9 +58,12 @@ static char	*_parse_val(char *buf)
 	end = buf;
 	while (ft_isvar(*end))
 		end++;
-	if (*end++ != '=')
+	if (!*end || *end != '=')
 		return (NULL);
+	end++;
 	start = end;
+	if (!*end)
+		return (ft_strdup(""));
 	while (*end)
 		end++;
 	return (ft_substr(start, 0, end - start));

@@ -86,7 +86,7 @@ char	**get_env(void)
 	i = 0;
 	while (vartable)
 	{
-		if (((t_variable *)vartable->content)->exported)
+		if (should_add_to_env((t_variable *)vartable->content))
 		{
 			env[i] = tostr__variable(vartable->content);
 			if (!env[i])
