@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 17:58:51 by ngero             #+#    #+#             */
-/*   Updated: 2026/12/01 21:26:00 by ngero            ###   ########.fr       */
+/*   Updated: 2026/12/02 13:13:05 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,11 +88,8 @@ static int	_read_loop(int fd)
 	return (cleanup(&ast, &buf), 1);
 }
 
-int	minishell(char **env, int fd)
+int	minishell(int fd)
 {
-	(void)env;
-	if (!init_vtable())
-		return (0);
 	using_history();
 	while (_read_loop(fd))
 		;

@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 17:44:00 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/29 22:30:08 by user             ###   ########.fr       */
+/*   Updated: 2026/12/02 13:12:16 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,6 +149,8 @@ void		sig_heredoc_handler(int sig);
 t_ast		*parse_user_input(char *input);
 // Noop noop, noop noop noop noop. (Noop/Noop...)
 void		lstclear_noop(void *noop);
+// Initializes basics in minishell (SHLVL)
+int			initialize_minishell(char *executable);
 
 // Exit status
 

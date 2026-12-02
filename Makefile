@@ -5,7 +5,6 @@ INCLUDES = -Iinclude -I./lib/libft/include/ -I./src/internal/
 # INCLUDES += -I./src/.debug/
 
 CFLAGS = -Wall -Wextra -Werror
-DEBUG_FLAGS = $(CFLAGS) -g3 -fsanitize=address
 
 SRC_DIR = ./src/
 LIB_DIR = ./lib/
@@ -13,8 +12,10 @@ LDFLAGS = -L./lib/libft
 LDLIBS = -lft -lreadline
 
 OBJECTS = $(addprefix $(SRC_DIR), \
-		  main.o minishell.o terminal.o user_input.o expand.o expand_utils.o expand_utils2.o environment.o environment_utils.o environment_utils2.o expansion_states.o \
+		  main.o minishell.o terminal.o user_input.o expand.o expand_utils.o \
+		  expand_utils2.o environment.o environment_utils.o environment_utils2.o expansion_states.o \
 		  bit_utils.o file_utils.o exit_status.o utils.o signal_utils.o \
+		  utils2.o \
 		  ) $(addprefix $(SRC_DIR)builtins/, \
 		  echo.o exit.o cd.o which.o env.o export.o unset.o \
 		  ) $(addprefix $(SRC_DIR)lexer/, \
@@ -37,9 +38,9 @@ NAME = minishell
 
 all: $(NAME)
 
-debug: libs $(OBJECTS)
-	$(CC) $(DEBUG_FLAGS) $(INCLUDES) $(OBJECTS) \
-		$(LDFLAGS) $(LDLIBS) -o $(NAME)
+debug: CFLAGS += -g3 -fsanitize=address
+debug: all
+	gdb $(NAME)
 
 $(NAME): libs $(OBJECTS)
 	$(CC) $(CFLAGS) $(INCLUDES) $(OBJECTS) \
