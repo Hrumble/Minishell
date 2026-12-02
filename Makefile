@@ -4,7 +4,8 @@ INCLUDES = -Iinclude -I./lib/libft/include/ -I./src/internal/
 # REMOVE THE FOLLOWING LINE
 # INCLUDES += -I./src/.debug/
 
-CFLAGS = -Wall -Wextra -Werror -g3 -fsanitize=address
+CFLAGS = -Wall -Wextra -Werror
+DEBUG_FLAGS = $(CFLAGS) -g3 -fsanitize=address
 
 SRC_DIR = ./src/
 LIB_DIR = ./lib/
@@ -35,6 +36,10 @@ TESTOBJECTS = $(addprefix $(SRC_DIR).test/, \
 NAME = minishell
 
 all: $(NAME)
+
+debug: libs $(OBJECTS)
+	$(CC) $(DEBUG_FLAGS) $(INCLUDES) $(OBJECTS) \
+		$(LDFLAGS) $(LDLIBS) -o $(NAME)
 
 $(NAME): libs $(OBJECTS)
 	$(CC) $(CFLAGS) $(INCLUDES) $(OBJECTS) \

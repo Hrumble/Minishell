@@ -17,9 +17,9 @@
 
 t_list	**init_vtable(void)
 {
-	char	*vstart;
-	char	*key;
-	t_list	**vtable;
+	char		*vstart;
+	char		*key;
+	t_list		**vtable;
 	extern char	**environ;
 
 	vtable = get_vtable();

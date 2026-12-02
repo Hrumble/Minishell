@@ -50,7 +50,7 @@ static int	_exec_ast(t_ast **ast, char **buf)
 	return (1);
 }
 
-static char *_read_input(int fd)
+static char	*_read_input(int fd)
 {
 	char	*next_line;
 	char	*nl_ptr;
