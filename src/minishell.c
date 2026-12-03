@@ -33,7 +33,6 @@ static void	_sig_prompt_handler(int signum)
 		rl_on_new_line();
 		rl_replace_line("", 0);
 		rl_redisplay();
-		history_set_pos(0);
 		set_exit_status(130);
 	}
 }
