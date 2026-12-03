@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 22:02:13 by user              #+#    #+#             */
-/*   Updated: 2026/11/29 22:16:01 by user             ###   ########.fr       */
+/*   Updated: 2026/12/03 20:08:03 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 int	exstate_single(t_bufexpand2 *ex, int flags)
 {
 	(void)flags;
+	ex->had_quotes = 1;
 	if (*ex->buf == '\'')
 	{
 		ex->buf++;
