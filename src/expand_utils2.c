@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 16:03:50 by user              #+#    #+#             */
-/*   Updated: 2026/11/29 22:29:44 by user             ###   ########.fr       */
+/*   Updated: 2026/12/03 20:13:53 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,11 @@ static char	*_get_envvar_name(t_bufexpand2 *ex)
 
 	i = 0;
 	while (ft_isvar(*ex->buf) && *ex->buf != '$')
+	{
 		env_name[i++] = *ex->buf++;
+		if (ex->buf[-1] == '?')
+			break ;
+	}
 	env_name[i] = 0;
 	return (vtable_get(env_name));
 }
