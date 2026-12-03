@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 17:47:50 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/21 18:14:50 by user             ###   ########.fr       */
+/*   Updated: 2026/12/03 19:33:20 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,8 @@ int	(*get_builtin(char *buf))(char **a, int b, char **c)
 		return (builtin_export);
 	if (!ft_strcmp(buf, "unset"))
 		return (builtin_unset);
+	if (!ft_strcmp(buf, "pwd"))
+		return (builtin_pwd);
 	return (0);
 }
 

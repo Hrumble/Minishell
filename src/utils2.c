@@ -33,26 +33,29 @@ static char	*_get_executable_path(char	*executable)
 	return (ft_strdup(cwd));
 }
 
-int	initialize_minishell(char *executable)
+static int	_init_shlvl(void)
 {
 	int			lvl;
-	int			ok;
 	t_variable	*shlvl;
 
 	shlvl = seek_variable("SHLVL");
 	if (!shlvl)
-		return (declare_variable(ft_strdup("SHLVL"), ft_itoa(1), 1));
+		declare_variable(ft_strdup("SHLVL"), ft_itoa(1), 1);
 	lvl = ft_atoi(shlvl->value);
-	ok = declare_variable("SHLVL", ft_itoa(lvl + 1), 1);
-	if (!ok)
+	return (declare_variable("SHLVL", ft_itoa(lvl + 1), 1));
+}
+
+int	initialize_minishell(char *executable)
+{
+	int			ok;
+
+	if (!_init_shlvl())
 		return (0);
 	if (seek_variable("SHELL"))
-		ok = declare_variable("SHELL", 
+		ok = declare_variable("SHELL",
 				_get_executable_path(executable), 1);
 	else
-		ok = declare_variable(ft_strdup("SHELL"), 
+		ok = declare_variable(ft_strdup("SHELL"),
 				_get_executable_path(executable), 1);
-	if (!ok)
-		return (0);
 	return (ok);
 }

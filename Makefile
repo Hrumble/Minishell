@@ -17,7 +17,7 @@ OBJECTS = $(addprefix $(SRC_DIR), \
 		  bit_utils.o file_utils.o exit_status.o utils.o signal_utils.o \
 		  utils2.o \
 		  ) $(addprefix $(SRC_DIR)builtins/, \
-		  echo.o exit.o cd.o which.o env.o export.o unset.o \
+		  echo.o exit.o cd.o which.o env.o export.o unset.o pwd.o \
 		  ) $(addprefix $(SRC_DIR)lexer/, \
 		  lexer.o token.o lexer_attr.o lexer_utils.o \
 		  ) $(addprefix $(SRC_DIR)parser/, \
