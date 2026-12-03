@@ -64,12 +64,11 @@ char	*tostr__variable(t_variable *var)
 	if (var->value)
 		vallen = ft_strlen(var->value);
 	total_size = ft_strlen(var->key) + vallen + 1;
-	str = malloc((total_size + 1) * sizeof(char));
+	str = ft_calloc(sizeof(char), (total_size + 1));
 	if (!str)
 		return (0);
 	ft_strlcpy(str, var->key, total_size + 1);
 	str[ft_strlen(var->key)] = '=';
-	str[ft_strlen(var->key) + 1] = 0;
 	if (vallen)
 		ft_strlcat(str, var->value, total_size + 1);
 	return (str);

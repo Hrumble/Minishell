@@ -60,7 +60,7 @@ int	resize_expansion(t_bufexpand2 *ex)
 			ex->current_ex_size * 2, ex->current_ex_size);
 	if (!new)
 		return (0);
-	ft_bzero(&new[ex->current_ex_size], ex->current_ex_size * 2);
+	ft_bzero(&new[ex->current_ex_size], ex->current_ex_size);
 	ex->current_ex = new;
 	ex->current_ex_size = ex->current_ex_size * 2;
 	return (1);

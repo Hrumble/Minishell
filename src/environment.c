@@ -90,7 +90,7 @@ char	**get_env(void)
 		{
 			env[i] = tostr__variable(vartable->content);
 			if (!env[i])
-				return (free_split(env), (void *)0);
+				return (free_split(env), NULL);
 			i++;
 		}
 		vartable = vartable->next;
