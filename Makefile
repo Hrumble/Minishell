@@ -38,9 +38,10 @@ NAME = minishell
 
 all: $(NAME)
 
-debug: CFLAGS += -g3 -fsanitize=address
-debug: all
-	gdb $(NAME)
+debug: CFLAGS += -g3 -fsanitize=undefined,address -fno-omit-frame-pointer
+debug: libs-debug $(OBJECTS)
+	$(CC) $(CFLAGS) $(INCLUDES) $(OBJECTS) \
+		$(LDFLAGS) $(LDLIBS) -o $(NAME)
 
 $(NAME): libs $(OBJECTS)
 	$(CC) $(CFLAGS) $(INCLUDES) $(OBJECTS) \
@@ -48,6 +49,9 @@ $(NAME): libs $(OBJECTS)
 
 %.o: %.c
 	$(CC) -c $(CFLAGS) $(INCLUDES) $< -o $@
+
+libs-debug:
+	$(MAKE) -C $(LIB_DIR) debug
 
 libs:
 	git submodule update --init --recursive
