@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 17:44:00 by ngero             #+#    #+#             */
-/*   Updated: 2026/12/02 13:12:16 by ngero            ###   ########.fr       */
+/*   Updated: 2026/12/03 19:58:38 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,6 +108,9 @@ void		free_vtable(void);
 // Adds the variable with the provided key and value to the vartable
 // returns 0 on failure
 int			declare_variable(char *key, char *val, int isexported);
+// Parses and declares a variable, takes a buffer as input,
+// e.g. 'test='
+int			parse_and_declare_var(char *buf, int exported);
 // removes the variable with key `key` from the vartable.
 // returns 1 if found else 0
 int			remove_variable(char *key);
@@ -126,6 +129,8 @@ t_list		**init_vtable(void);
 // wether or not this variable should be exported and passed to a
 // child process
 int			should_add_to_env(t_variable *var);
+// Checks if the user input is a declaration
+int			is_declaration(char	*buf);
 
 // Utils
 // Copies a string array

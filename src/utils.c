@@ -6,15 +6,13 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:14:13 by user              #+#    #+#             */
-/*   Updated: 2026/12/02 10:58:40 by ngero            ###   ########.fr       */
+/*   Updated: 2026/12/03 20:01:18 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "executor.h"
 #include "internal.h"
 #include "libft.h"
 #include "parser.h"
-#include <signal.h>
 #include <stdlib.h>
 #include <time.h>
 

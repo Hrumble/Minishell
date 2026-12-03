@@ -6,11 +6,12 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 23:07:14 by user              #+#    #+#             */
-/*   Updated: 2026/11/21 23:09:42 by user             ###   ########.fr       */
+/*   Updated: 2026/12/03 19:56:47 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "internal.h"
+#include "lexer.h"
 #include "libft.h"
 #include <stdlib.h>
 
@@ -31,4 +32,17 @@ t_variable	*seek_variable(char *key)
 int	should_add_to_env(t_variable *var)
 {
 	return (var->exported && var->value != NULL);
+}
+
+int	is_declaration(char	*buf)
+{
+	while (*buf == ' ')
+		buf++;
+	if (ft_isdigit(*buf) || !ft_isvar(*buf))
+		return (0);
+	while (ft_isvar(*buf))
+		buf++;
+	if (*buf != '=')
+		return (0);
+	return (1);
 }

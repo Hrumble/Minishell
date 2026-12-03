@@ -15,7 +15,7 @@ OBJECTS = $(addprefix $(SRC_DIR), \
 		  main.o minishell.o terminal.o user_input.o expand.o expand_utils.o \
 		  expand_utils2.o environment.o environment_utils.o environment_utils2.o expansion_states.o \
 		  bit_utils.o file_utils.o exit_status.o utils.o signal_utils.o \
-		  utils2.o \
+		  utils2.o declare_var.o \
 		  ) $(addprefix $(SRC_DIR)builtins/, \
 		  echo.o exit.o cd.o which.o env.o export.o unset.o pwd.o \
 		  ) $(addprefix $(SRC_DIR)lexer/, \
