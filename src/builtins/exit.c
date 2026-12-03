@@ -6,20 +6,31 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 10:47:10 by ngero             #+#    #+#             */
-/*   Updated: 2026/11/28 18:19:44 by user             ###   ########.fr       */
+/*   Updated: 2026/12/03 20:45:09 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include "internal.h"
+#include <stdint.h>
 #include <stdlib.h>
 
-static int	validate_integer(char *buf)
+static int	_validate_integer(char *buf)
 {
 	if (*buf == '-' || *buf == '+')
 		buf++;
+	while (*buf == ' ')
+		buf++;
 	while (*buf)
 		if (!ft_isdigit(*buf++))
+			return (0);
+	return (1);
+}
+
+static int	_is_zero(char *buf)
+{
+	while (*buf)
+		if (*buf++ != '0')
 			return (0);
 	return (1);
 }
@@ -34,10 +45,10 @@ int	builtin_exit(char **av, int ac, char **env)
 		exit(get_exit_status());
 	if (ac > 2)
 		return (ft_putstr_fd("exit: too many arguments\n", 2), 1);
-	if (!validate_integer(av[1]))
+	if (!_validate_integer(av[1]))
 		return (ft_putstr_fd("exit: numeric argument required\n", 2), 2);
 	code = ft_atoi(av[1]);
-	if (code < 0)
-		exit(255);
-	exit(code);
+	if (!_is_zero(av[1]) && code == 0)
+		exit(2);
+	exit((uint8_t)code);
 }

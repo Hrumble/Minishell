@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 10:47:48 by user              #+#    #+#             */
-/*   Updated: 2026/11/28 18:22:43 by user             ###   ########.fr       */
+/*   Updated: 2026/12/03 20:19:37 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,8 @@ char	**get_env(void)
 
 char	*vtable_get(char *buf)
 {
-	t_list	*vtable;
+	t_variable	*var;
+	t_list		*vtable;
 
 	if (!buf)
 		return (0);
@@ -110,8 +111,10 @@ char	*vtable_get(char *buf)
 	vtable = *get_vtable();
 	while (vtable)
 	{
-		if (!ft_strcmp(buf, ((t_variable *)vtable->content)->key))
-			return (ft_strdup(((t_variable *)vtable->content)->value));
+		var = (t_variable *)vtable->content;
+		if (!ft_strcmp(buf, var->key))
+			if (var->value)
+				return (ft_strdup(var->value));
 		vtable = vtable->next;
 	}
 	return (0);

@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:49:55 by ngero             #+#    #+#             */
-/*   Updated: 2026/12/03 19:58:20 by ngero            ###   ########.fr       */
+/*   Updated: 2026/12/03 20:25:33 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,17 +15,17 @@
 
 static int	_declare_or_free(char *key, char *val, int exported)
 {
+	t_variable	*var;
+
 	if (!key)
 		return (free(val), 0);
-	if (seek_variable(key))
-	{
-		if (!declare_variable(key, val, exported))
-			return (free(key), free(val), 0);
-		free(key);
-		return (1);
-	}
+	var = seek_variable(key);
+	if (var && !val)
+		return (free(key), 1);
 	if (!declare_variable(key, val, exported))
 		return (free(key), free(val), 0);
+	if (var)
+		free(key);
 	return (1);
 }
 
@@ -70,7 +70,7 @@ int	parse_and_declare_var(char *buf, int exported)
 	char	*key;
 	char	*val;
 
-	if (!buf || *buf == '=')
+	if (!buf || *buf == '=' || !*buf)
 		return (0);
 	key = _parse_key(buf);
 	val = _parse_val(buf);
