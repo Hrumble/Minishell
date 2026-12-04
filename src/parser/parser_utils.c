@@ -12,6 +12,7 @@
 
 #include "libft.h"
 #include "parser.h"
+#include <stdlib.h>
 
 int	is_empty_prgrm(t_ast *prgrm)
 {
@@ -51,10 +52,12 @@ int	parse_word(t_parserattr *pattr, t_lexerattr *lattr, t_ast *prgrm)
 			pattr->current->atom.size);
 	if (!substr)
 		return (0);
+	if (prgrm->s_prgrm.ac >= ARGV_SIZE)
+		return (free(substr), 0);
 	prgrm->s_prgrm.argv[prgrm->s_prgrm.ac] = substr;
 	prgrm->s_prgrm.ac++;
 	if (!consume_token(pattr, lattr))
-		return (0);
+		return (free(substr), 0);
 	return (1);
 }
 

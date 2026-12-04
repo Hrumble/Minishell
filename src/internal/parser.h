@@ -13,7 +13,7 @@
 #ifndef PARSER_H
 # define PARSER_H
 # define ARGV_SIZE 100
-# define REDIR_SIZE 10
+# define REDIR_SIZE 20
 
 # include "lexer.h"
 # include "arena.h"

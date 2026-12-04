@@ -28,7 +28,8 @@ int	main(int ac, char **av)
 	{
 		fd = open(av[1], O_RDONLY);
 		if (fd < 0)
-			return (ft_putstr_fd("metasex: No.", STDERR_FILENO), 1);
+			return (ft_putstr_fd("metasex: failed to open file\n",
+						STDERR_FILENO), 1);
 	}
 	if (!init_vtable() || !initialize_minishell(av[0]))
 		return (0);

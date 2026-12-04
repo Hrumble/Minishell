@@ -44,7 +44,8 @@ static int	_exec_ast(t_ast **ast, char **buf)
 	varenv = get_env();
 	if (!varenv)
 		return (cleanup(ast, buf), 1);
-	execute_pipeline(*ast, varenv);
+	if (execute_pipeline(*ast, varenv) < 0)
+		ft_putstr_fd("metasex: something unexpected happened\n", 2);
 	free_split(varenv);
 	return (1);
 }

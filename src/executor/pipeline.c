@@ -102,10 +102,10 @@ int	execute_pipeline(t_ast	*pipeline, char **env)
 		return (run_standalone_program(pipeline, env));
 	programs = flatten_pipeline(pipeline);
 	if (!programs)
-		return (0);
+		return (-1);
 	n_proc = _pipe_and_execute(programs, processes, env);
 	if (!n_proc)
-		return (free(programs), 0);
+		return (free(programs), -1);
 	await_processes(processes, n_proc);
 	return (free(programs), 1);
 }

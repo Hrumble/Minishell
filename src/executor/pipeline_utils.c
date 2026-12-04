@@ -36,7 +36,7 @@ t_ast	**flatten_pipeline(t_ast *pipeline)
 
 	size = count_pipeline_programs(pipeline);
 	if (size > MAX_PROCESSES)
-		return (ft_putstr_fd("No.", 2), NULL);
+		return (ft_putstr_fd("metasex: pipeline too big\n", 2), NULL);
 	programs = malloc((size + 1) * sizeof(t_ast *));
 	if (!programs)
 		return (0);
@@ -66,7 +66,7 @@ int	run_standalone_program(t_ast *prgrm, char **env)
 	if (!set_program_heredoc_io(prgrm, io))
 		return (0);
 	if (f)
-		return (run(prgrm, env, io));
+		return (!run(prgrm, env, io));
 	pid = fork_and_exec(prgrm, env, io, STDIN_FILENO);
 	await_processes(&pid, 1);
 	return (1);
