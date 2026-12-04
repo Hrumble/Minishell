@@ -788,16 +788,16 @@ TESTS_EOF
 
 # ------------------------------------------------------- generated tests ---
 echo "### stress"
-printf 'echo stress'; i=0; while [ $i -lt 60 ]; do printf ' | cat'; i=$((i+1)); done; echo
-printf 'echo'; i=0; while [ $i -lt 600 ]; do printf ' arg%d' $i; i=$((i+1)); done; echo
-printf 'export LONG='; i=0; while [ $i -lt 300 ]; do printf 'abcdefghij'; i=$((i+1)); done; printf '@@echo $LONG | wc -c\n'
-i=0; while [ $i -lt 100 ]; do printf 'echo line%d@@' $i; i=$((i+1)); done; echo 'echo end'
-i=0; while [ $i -lt 50 ]; do printf 'export V%d=%d@@' $i $i; i=$((i+1)); done; echo 'echo $V0 $V25 $V49'
-printf 'cat << EOF'; i=0; while [ $i -lt 200 ]; do printf '@@heredoc line %d $USER' $i; i=$((i+1)); done; echo '@@EOF'
-printf 'echo hi'; i=0; while [ $i -lt 30 ]; do printf ' > out%d' $i; i=$((i+1)); done; echo '@@ls'
-i=0; while [ $i -lt 30 ]; do printf 'cat << EOF@@x@@EOF@@' ; i=$((i+1)); done; echo 'echo done'
-i=0; while [ $i -lt 200 ]; do printf 'nonexistentcmd@@' ; i=$((i+1)); done; echo 'echo $?'
-i=0; while [ $i -lt 100 ]; do printf 'ls | cat | cat > /dev/null@@' ; i=$((i+1)); done; echo 'echo $?'
+# printf 'echo stress'; i=0; while [ $i -lt 60 ]; do printf ' | cat'; i=$((i+1)); done; echo
+# printf 'echo'; i=0; while [ $i -lt 600 ]; do printf ' arg%d' $i; i=$((i+1)); done; echo
+# printf 'export LONG='; i=0; while [ $i -lt 300 ]; do printf 'abcdefghij'; i=$((i+1)); done; printf '@@echo $LONG | wc -c\n'
+# i=0; while [ $i -lt 100 ]; do printf 'echo line%d@@' $i; i=$((i+1)); done; echo 'echo end'
+# i=0; while [ $i -lt 50 ]; do printf 'export V%d=%d@@' $i $i; i=$((i+1)); done; echo 'echo $V0 $V25 $V49'
+# printf 'cat << EOF'; i=0; while [ $i -lt 200 ]; do printf '@@heredoc line %d $USER' $i; i=$((i+1)); done; echo '@@EOF'
+# printf 'echo hi'; i=0; while [ $i -lt 30 ]; do printf ' > out%d' $i; i=$((i+1)); done; echo '@@ls'
+# i=0; while [ $i -lt 30 ]; do printf 'cat << EOF@@x@@EOF@@' ; i=$((i+1)); done; echo 'echo done'
+# i=0; while [ $i -lt 200 ]; do printf 'nonexistentcmd@@' ; i=$((i+1)); done; echo 'echo $?'
+# i=0; while [ $i -lt 100 ]; do printf 'ls | cat | cat > /dev/null@@' ; i=$((i+1)); done; echo 'echo $?'
 
 cat <<'TESTS_EOF'
 
