@@ -26,7 +26,6 @@ int	_set_start_tokens(t_parserattr *pattr, t_lexerattr *lattr)
 		return (0);
 	pattr->next = res.token;
 	return (1);
-
 }
 
 t_token	*consume_token(t_parserattr *pattr, t_lexerattr *lattr)
