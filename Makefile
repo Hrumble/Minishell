@@ -64,3 +64,5 @@ clean:
 fclean: clean
 	$(MAKE) -C $(LIB_DIR) fclean
 	rm -rf $(NAME)
+
+re: fclean all
