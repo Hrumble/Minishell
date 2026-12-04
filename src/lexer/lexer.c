@@ -13,7 +13,7 @@
 #include <stddef.h>
 #include "lexer.h"
 
-static t_token	*get_single_char_token(t_lexerattr *attr)
+static t_token	*_get_single_char_token(t_lexerattr *attr)
 {
 	if (*attr->ptr == '|')
 		return (new_token(TK_PIPE, 0, 0, attr->arena));
@@ -32,13 +32,14 @@ static t_token	*get_single_char_token(t_lexerattr *attr)
 	return (0);
 }
 
-static void	walk_quotes(t_lexerattr *lattr)
+static int	_walk_quotes(t_lexerattr *lattr)
 {
 	char	quote_char;
 
 	quote_char = *lattr->ptr++;
 	while (*lattr->ptr != quote_char && *lattr->ptr)
 		lattr->ptr++;
+	return (*lattr->ptr == quote_char);
 }
 
 // hello
@@ -49,7 +50,7 @@ static void	walk_quotes(t_lexerattr *lattr)
 // he'l'lo
 // test='cunt'
 // test='test'"hello"
-static t_token	*get_wrd_token(t_lexerattr *lattr)
+static t_token	*_get_wrd_token(t_lexerattr *lattr, int *out)
 {
 	char	*wrd_start;
 
@@ -59,7 +60,8 @@ static t_token	*get_wrd_token(t_lexerattr *lattr)
 		if (!wrd_start)
 			wrd_start = lattr->ptr;
 		if (ft_isquotes(*lattr->ptr))
-			walk_quotes(lattr);
+			if (!_walk_quotes(lattr))
+				*out = LX_ERRQUOTE;
 		if (!*lattr->ptr)
 			return (0);
 		lattr->ptr++;
@@ -70,16 +72,18 @@ static t_token	*get_wrd_token(t_lexerattr *lattr)
 	return (0);
 }
 
-t_token	*next_token(t_lexerattr *attr)
+t_result_token	next_token(t_lexerattr *attr)
 {
 	t_token	*new_token;
+	int		out;
 
+	out = LX_EOL;
 	while (*attr->ptr == ' ')
 		attr->ptr++;
 	if (!*attr->ptr)
-		return (0);
-	new_token = get_single_char_token(attr);
+		return ((t_result_token){0, LX_EOL});
+	new_token = _get_single_char_token(attr);
 	if (new_token)
-		return (attr->ptr++, new_token);
-	return (get_wrd_token(attr));
+		return (attr->ptr++, (t_result_token){new_token, 0});
+	return ((t_result_token){_get_wrd_token(attr, &out), out});
 }

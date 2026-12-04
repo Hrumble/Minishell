@@ -13,20 +13,40 @@
 #include "parser.h"
 #include "lexer.h"
 
+int	_set_start_tokens(t_parserattr *pattr, t_lexerattr *lattr)
+{
+	t_result_token	res;
+
+	res = next_token(lattr);
+	if (res.out == LX_ERRQUOTE)
+		return (0);
+	pattr->current = res.token;
+	res = next_token(lattr);
+	if (res.out == LX_ERRQUOTE)
+		return (0);
+	pattr->next = res.token;
+	return (1);
+
+}
+
 t_token	*consume_token(t_parserattr *pattr, t_lexerattr *lattr)
 {
-	t_token	*tk;
+	t_token			*tk;
+	t_result_token	res;
 
 	if (!pattr->current)
 	{
-		pattr->current = next_token(lattr);
-		pattr->next = next_token(lattr);
+		if (!_set_start_tokens(pattr, lattr))
+			return (0);
 		return (pattr->current);
 	}
 	tk = pattr->current;
 	pattr->prev = pattr->current;
 	pattr->current = pattr->next;
-	pattr->next = next_token(lattr);
+	res = next_token(lattr);
+	if (res.out == LX_ERRQUOTE)
+		return (0);
+	pattr->next = res.token;
 	return (tk);
 }
 

@@ -15,6 +15,8 @@
 
 # include "arena.h"
 # include <stddef.h>
+# define LX_EOL 0
+# define LX_ERRQUOTE -1
 
 typedef enum e_tokentype
 {
@@ -71,22 +73,28 @@ typedef struct s_token
 	};
 }	t_token;
 
+typedef struct s_result_token
+{
+	t_token	*token;
+	int		out;
+}	t_result_token;
+
 // Returns the next token in the string
-t_token		*next_token(t_lexerattr *attr);
+t_result_token	next_token(t_lexerattr *attr);
 // Returns a new heap allocated token struct
-t_token		*new_token(t_tokentype type, char *ptr, size_t size,
-				t_arena **arena);
+t_token			*new_token(t_tokentype type, char *ptr, size_t size,
+					t_arena **arena);
 // Returns a new heap allocated redir token
-t_token		*new_token_redir(t_redirtype type, t_arena **arena);
+t_token			*new_token_redir(t_redirtype type, t_arena **arena);
 // Returns a new allocated lexer attribute
-t_lexerattr	*new_lexerattr(char *buf, t_arena **arena);
+t_lexerattr		*new_lexerattr(char *buf, t_arena **arena);
 
 // Utils
-int			ft_iswrd(int c);
-int			ft_isvar(int c);
-int			ft_isquotes(int c);
+int				ft_iswrd(int c);
+int				ft_isvar(int c);
+int				ft_isquotes(int c);
 
 // frees a token
-void		free_token(t_token **tk);
+void			free_token(t_token **tk);
 
 #endif
