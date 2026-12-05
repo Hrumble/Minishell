@@ -18,11 +18,11 @@ int	_set_start_tokens(t_parserattr *pattr, t_lexerattr *lattr)
 	t_result_token	res;
 
 	res = next_token(lattr);
-	if (res.out == LX_ERRQUOTE)
+	if (res.out != LX_EOL)
 		return (0);
 	pattr->current = res.token;
 	res = next_token(lattr);
-	if (res.out == LX_ERRQUOTE)
+	if (res.out != LX_EOL)
 		return (0);
 	pattr->next = res.token;
 	return (1);
@@ -43,7 +43,7 @@ t_token	*consume_token(t_parserattr *pattr, t_lexerattr *lattr)
 	pattr->prev = pattr->current;
 	pattr->current = pattr->next;
 	res = next_token(lattr);
-	if (res.out == LX_ERRQUOTE)
+	if (res.out != LX_EOL)
 		return (0);
 	pattr->next = res.token;
 	return (tk);

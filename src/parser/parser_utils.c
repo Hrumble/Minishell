@@ -57,7 +57,7 @@ int	parse_word(t_parserattr *pattr, t_lexerattr *lattr, t_ast *prgrm)
 	prgrm->s_prgrm.argv[prgrm->s_prgrm.ac] = substr;
 	prgrm->s_prgrm.ac++;
 	if (!consume_token(pattr, lattr))
-		return (free(substr), 0);
+		return (0);
 	return (1);
 }
 

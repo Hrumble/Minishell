@@ -61,7 +61,7 @@ static t_token	*_get_wrd_token(t_lexerattr *lattr, int *out)
 			wrd_start = lattr->ptr;
 		if (ft_isquotes(*lattr->ptr))
 			if (!_walk_quotes(lattr))
-				*out = LX_ERRQUOTE;
+				*out = LX_ERR;
 		if (!*lattr->ptr)
 			return (0);
 		lattr->ptr++;
@@ -69,6 +69,8 @@ static t_token	*_get_wrd_token(t_lexerattr *lattr, int *out)
 	if (wrd_start)
 		return (new_token(TK_WRD, wrd_start,
 				lattr->ptr - wrd_start, lattr->arena));
+	if (*lattr->ptr != '\0')
+		*out = LX_ERR;
 	return (0);
 }
 

@@ -16,7 +16,7 @@
 # include "arena.h"
 # include <stddef.h>
 # define LX_EOL 0
-# define LX_ERRQUOTE -1
+# define LX_ERR -1
 
 typedef enum e_tokentype
 {
