@@ -54,9 +54,6 @@ libs-debug:
 	$(MAKE) -C $(LIB_DIR) debug
 
 libs:
-	@if [ ! -f $(LIB_DIR)/.git ]; then \
-		git submodule update --init --recursive; \
-	fi
 	$(MAKE) -C $(LIB_DIR)
 
 clean:
@@ -68,5 +65,6 @@ fclean: clean
 	rm -rf $(NAME)
 
 re: fclean all
+	$(MAKE) -C $(LIB_DIR) re
 
 .PHONY: all libs clean fclean re libs-debug
