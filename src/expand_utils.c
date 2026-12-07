@@ -89,8 +89,8 @@ char	*expand_buf_single(char *buf, int flags)
 	t_list	*expanded;
 
 	expanded = expand_buf(buf, flags);
-	if (!expanded)
-		return (0);
+	if (!expanded || expanded->next)
+		return (ft_lstclear(&expanded, free), NULL);
 	single = expanded->content;
 	ft_lstclear(&expanded->next, free);
 	ft_lstdelone(expanded, lstclear_noop);

@@ -14,6 +14,7 @@
 #include "lexer.h"
 #include "libft.h"
 #include "parser.h"
+#include <unistd.h>
 #include <stddef.h>
 #include <stdlib.h>
 
@@ -60,9 +61,10 @@ static int	_assign_expanded_redir(t_prgrmredir **redirs, int size)
 		{
 			expanded_target = expand_buf_single(
 					redirs[i]->target, EX_QUOTES | EX_ENV | EX_SPACES);
-			free(redirs[i]->target);
 			if (!expanded_target)
-				return (0);
+				return (ft_putstr_fd("redirection: ambiguous redirect\n",
+						STDERR_FILENO), 0);
+			free(redirs[i]->target);
 		}
 		redirs[i]->target = expanded_target;
 		i++;
