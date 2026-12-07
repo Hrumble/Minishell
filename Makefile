@@ -36,14 +36,14 @@ TESTOBJECTS = $(addprefix $(SRC_DIR).test/, \
 			  $(filter-out $(SRC_DIR)main.o, $(OBJECTS))
 NAME = minishell
 
-all: $(NAME)
+all: libs $(NAME)
 
 debug: CFLAGS += -g3 -fsanitize=undefined,address -fno-omit-frame-pointer
 debug: libs-debug $(OBJECTS)
 	$(CC) $(CFLAGS) $(INCLUDES) $(OBJECTS) \
 		$(LDFLAGS) $(LDLIBS) -o $(NAME)
 
-$(NAME): libs $(OBJECTS)
+$(NAME): $(OBJECTS)
 	$(CC) $(CFLAGS) $(INCLUDES) $(OBJECTS) \
 		$(LDFLAGS) $(LDLIBS) -o $(NAME)
 
@@ -54,7 +54,9 @@ libs-debug:
 	$(MAKE) -C $(LIB_DIR) debug
 
 libs:
-	git submodule update --init --recursive
+	@if [ ! -f $(LIB_DIR)/.git ]; then \
+		git submodule update --init --recursive; \
+	fi
 	$(MAKE) -C $(LIB_DIR)
 
 clean:
@@ -66,3 +68,5 @@ fclean: clean
 	rm -rf $(NAME)
 
 re: fclean all
+
+.PHONY: all libs clean fclean re libs-debug
