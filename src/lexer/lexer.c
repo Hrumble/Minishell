@@ -12,6 +12,7 @@
 
 #include <stddef.h>
 #include "lexer.h"
+#include "libft.h"
 
 static t_token	*_get_single_char_token(t_lexerattr *attr)
 {
@@ -80,7 +81,7 @@ t_result_token	next_token(t_lexerattr *attr)
 	int		out;
 
 	out = LX_EOL;
-	while (*attr->ptr == ' ')
+	while (ft_isspace(*attr->ptr))
 		attr->ptr++;
 	if (!*attr->ptr)
 		return ((t_result_token){0, LX_EOL});

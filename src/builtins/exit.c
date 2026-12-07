@@ -6,7 +6,7 @@
 /*   By: ngero <ngero@student.codam.nl>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 10:47:10 by ngero             #+#    #+#             */
-/*   Updated: 2026/12/03 20:45:09 by ngero            ###   ########.fr       */
+/*   Updated: 2026/12/07 17:35:57 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static int	_validate_integer(char *buf)
 {
 	if (*buf == '-' || *buf == '+')
 		buf++;
-	while (*buf == ' ')
+	while (ft_isspace(*buf))
 		buf++;
 	while (*buf)
 		if (!ft_isdigit(*buf++))

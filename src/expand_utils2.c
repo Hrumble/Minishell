@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 16:03:50 by user              #+#    #+#             */
-/*   Updated: 2026/12/03 20:13:53 by ngero            ###   ########.fr       */
+/*   Updated: 2026/12/07 17:36:22 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,11 @@ int	get_env_expansion(t_bufexpand2 *ex, int flags)
 	sk = var;
 	while (*sk)
 	{
-		if (*sk == ' ' && !ex->had_quotes && flags & EX_SPACES)
+		if (ft_isspace(*sk) && !ex->had_quotes && flags & EX_SPACES)
 		{
 			if (!add_expansion_to_list(ex))
 				return (free(var), 0);
-			while (*sk == ' ')
+			while (ft_isspace(*sk))
 				sk++;
 		}
 		else if (!append_to_buf(ex, sk++, 1, 0))

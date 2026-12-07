@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 23:07:14 by user              #+#    #+#             */
-/*   Updated: 2026/12/03 19:56:47 by ngero            ###   ########.fr       */
+/*   Updated: 2026/12/07 17:36:05 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	should_add_to_env(t_variable *var)
 
 int	is_declaration(char	*buf)
 {
-	while (*buf == ' ')
+	while (ft_isspace(*buf))
 		buf++;
 	if (ft_isdigit(*buf) || !ft_isvar(*buf))
 		return (0);
