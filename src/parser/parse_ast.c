@@ -68,7 +68,7 @@ t_ast	*parse_ast(char *buf)
 	t_arena			*arena;
 	t_ast			*ast;
 
-	arena = new_arena(1024);
+	arena = new_arena(2048);
 	if (!arena)
 		return (0);
 	pattr = new_parserattr(&arena);

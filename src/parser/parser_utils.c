@@ -10,6 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "lexer.h"
 #include "libft.h"
 #include "parser.h"
 #include <stdlib.h>
@@ -31,9 +32,9 @@ int	parse_redir(t_parserattr *pattr, t_lexerattr *lattr,
 	prgrm_redir = prgrm->s_prgrm.redir;
 	prgrm_redir_size = &prgrm->s_prgrm.redir_size;
 	redir_tk = pattr->current;
-	if (!consume_token(pattr, lattr))
+	if (!consume_token(pattr, lattr) || !peek(pattr, TK_WRD))
 		return (0);
-	if (!peek(pattr, TK_WRD))
+	if (*prgrm_redir_size >= REDIR_SIZE)
 		return (0);
 	prgrm_redir[(*prgrm_redir_size)++] = new_redir(redir_tk->redir_type,
 			pattr->current->atom.ptr, pattr->current->atom.size);
